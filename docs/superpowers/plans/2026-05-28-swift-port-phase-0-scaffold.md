@@ -8,7 +8,7 @@
 
 **Tech Stack:** Swift 6 / SwiftPM, [swift-argument-parser](https://github.com/apple/swift-argument-parser), [GRDB.swift](https://github.com/groue/GRDB.swift), Swift Testing, Objective-C (private framework target), GitHub Actions (macOS).
 
-**Context:** This is Phase 0 of 6 (see `docs/superpowers/specs/2026-05-28-reminders-swift-port-design.md` §8). The Swift package lives at the repo root alongside the existing Python (which stays until Phase 5 for parity verification). SwiftPM only compiles sources under `Sources/`, so the root-level `remctl`, `*.py`, `remctl-*.swift`, and `remctl-private.m` are untouched by the build. Work happens on branch `swift-port`; the push remote is `fork` (`github.com/markmals/remctl`).
+**Context:** This is Phase 0 of 6 (see `docs/superpowers/specs/2026-05-28-reminders-swift-port-design.md` §8). The Swift package lives at the repo root alongside the existing Python (which stays until Phase 5 for parity verification). SwiftPM only compiles sources under `Sources/`, so the root-level `remctl`, `*.py`, `remctl-*.swift`, and `remctl-private.m` are untouched by the build. Work happens on branch `swift-port`; the push remote is `fork` (`github.com/proj-theseus/remctl`).
 
 **Conventions used by every task:**
 - Run all `swift` commands from the repo root `/Users/orion/Developer/Playgrounds/remctl`.
@@ -1090,7 +1090,7 @@ Only with the user's go-ahead (this publishes the branch):
 git push -u fork swift-port
 ```
 
-Expected: branch pushed; the CI workflow runs on `github.com/markmals/remctl`. Confirm both matrix jobs go green.
+Expected: branch pushed; the CI workflow runs on `github.com/proj-theseus/remctl`. Confirm both matrix jobs go green.
 
 ---
 

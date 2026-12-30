@@ -163,4 +163,4 @@ remctl doctor
 
 ## Building from Source
 
-If no bottle is available for your platform, Homebrew builds RemCTL from source automatically during `brew install`. This needs Xcode or a Swift 6 toolchain. The project source lives at `github.com/markmals/remctl`.
+If no bottle is available for your platform, Homebrew builds RemCTL from source automatically during `brew install`. This needs Xcode or a Swift 6 toolchain. The project source lives at `github.com/proj-theseus/remctl`.

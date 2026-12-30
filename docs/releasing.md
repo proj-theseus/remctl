@@ -1,6 +1,6 @@
 # Releasing RemCTL
 
-Every version bump should produce a git tag, a GitHub Release on `markmals/remctl`,
+Every version bump should produce a git tag, a GitHub Release on `proj-theseus/remctl`,
 and a fresh Homebrew bottle in `markmals/homebrew-tap`. This is automated.
 
 ## The pipeline
@@ -48,7 +48,7 @@ Access Token with write access to the tap, stored as a secret.
    - **Repository permissions:** **Contents: Read and write**, **Pull requests:
      Read and write**
    - (A classic PAT with the `repo` scope also works but is broader.)
-2. Add it to the source repo: `markmals/remctl` → Settings → Secrets and variables
+2. Add it to the source repo: `proj-theseus/remctl` → Settings → Secrets and variables
    → Actions → New repository secret.
    - **Name:** `HOMEBREW_TAP_TOKEN`
    - **Value:** the token from step 1
@@ -65,16 +65,16 @@ Access Token with write access to the tap, stored as a secret.
 2. **Tag the release.** Either:
 
    - **From the Actions UI (recommended, no remote confusion):** open the
-     **Release** workflow on `markmals/remctl`, click **Run workflow**, and enter
+     **Release** workflow on `proj-theseus/remctl`, click **Run workflow**, and enter
      the version (e.g. `0.2.0`). It creates and pushes the tag for you.
 
    - **From the command line:** push the tag to the fork remote. In this clone
-     `origin` is the fork `markmals/remctl` and `upstream` is `viticci/remctl`
+     `origin` is the fork `proj-theseus/remctl` and `upstream` is `viticci/remctl`
      (**never push to `upstream`**):
 
      ```bash
      git tag v0.2.0
-     git push origin v0.2.0   # origin = markmals/remctl; upstream = viticci (do not push)
+     git push origin v0.2.0   # origin = proj-theseus/remctl; upstream = viticci (do not push)
      ```
 
    Either way, `release.yml` verifies the version matches `remctlVersion` (it

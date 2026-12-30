@@ -116,8 +116,8 @@ These are the deliberate deviations. Everything else is parity.
 ```ruby
 class Remctl < Formula
   desc "Power-user CLI for Apple Reminders"
-  homepage "https://github.com/markmals/remctl"
-  url "https://github.com/markmals/remctl/releases/download/vX.Y.Z/remctl-vX.Y.Z-vendored.tar.gz"
+  homepage "https://github.com/proj-theseus/remctl"
+  url "https://github.com/proj-theseus/remctl/releases/download/vX.Y.Z/remctl-vX.Y.Z-vendored.tar.gz"
   sha256 "..."
   license "MIT"
   depends_on :macos
@@ -135,13 +135,13 @@ class Remctl < Formula
 end
 ```
 
-**Hermetic release tarball (CI, no committed artifacts).** A tag-triggered release workflow **in the RemCTL repo (`github.com/markmals/remctl`)** runs `swift package resolve`, bundles the resolved dependency checkouts + `Package.resolved` into a source tarball, and uploads it as the GitHub Release asset that the formula's `url` points at. `swift build` then runs fully offline inside Homebrew's sandbox. Nothing vendored is committed to the repo.
+**Hermetic release tarball (CI, no committed artifacts).** A tag-triggered release workflow **in the RemCTL repo (`github.com/proj-theseus/remctl`)** runs `swift package resolve`, bundles the resolved dependency checkouts + `Package.resolved` into a source tarball, and uploads it as the GitHub Release asset that the formula's `url` points at. `swift build` then runs fully offline inside Homebrew's sandbox. Nothing vendored is committed to the repo.
 
 **Optional `update-remctl.yml`** in the tap mirrors `update-vite-plus.yml` to bump the formula `url`/`sha256` on new releases.
 
 **`install.sh`** retained as a lean non-Homebrew source-install fallback (`swift build -c release` + copy), with Homebrew as the documented primary path.
 
-> Source repo: `github.com/markmals/remctl` (your fork). New major tag default `v2.0.0` (confirmed at release).
+> Source repo: `github.com/proj-theseus/remctl` (your fork). New major tag default `v2.0.0` (confirmed at release).
 
 ## 8. Phases
 
@@ -160,7 +160,7 @@ Bottom-up, reads-first. Each phase produces a working binary subset verified aga
 
 1. **Per-command `--private` fork behavior** — **Accepted:** default to the richer behavior. The contract reference annotates every formerly-gated option with `[was --private]`; revisit only if a specific command needs the public fallback.
 2. **Env var / config naming** — **Resolved:** keep `REMCTL_*` and `~/.config/remctl` (full back-compat); package is `RemindersControl`, binary `remctl`.
-3. **Formula source repo + tag** — **Resolved:** `github.com/markmals/remctl` (your fork); major tag default `v2.0.0`, confirmed at release.
+3. **Formula source repo + tag** — **Resolved:** `github.com/proj-theseus/remctl` (your fork); major tag default `v2.0.0`, confirmed at release.
 4. **Human-output polish scope** — **Accepted:** minimal deviation from current human formatting.
 
 > The contract reference flags **19 `INSUFFICIENT DATA` items** — concrete constant tables to copy verbatim from the Python source during implementation (the 71-entry `list-symbols` catalog, grocery-category emoji map, smart-list built-in type→display-name map, priority/proximity/alarm-unit enums, recurrence weekday numbering, Apple-epoch→ISO timezone behavior, `CUSTOM_SMART_LIST_TYPE`). None block the design; each is a copy-from-source task for its phase.
